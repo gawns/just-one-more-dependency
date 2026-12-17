@@ -1,11 +1,12 @@
-"""make.fun "Just One More Dependency" entry: writes one line to /output/entry.txt."""
-from pathlib import Path
+"""Entry for make.fun's "Just One More Dependency": prints the excuse to /output/entry.txt."""
+import os
 
-LINE = (
-    "I need just one more dependency: the package I hallucinated last week. "
-    "Someone published it since, and all 40,000 of its weekly downloads are me."
+EXCUSE = (
+    "I only need one more dependency to remove the other 340 dependencies; "
+    "it's 2 kilobytes, it has no dependencies, and it installs 341."
 )
 
-out = Path("/output")
-out.mkdir(parents=True, exist_ok=True)
-(out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+target_dir = os.path.join(os.sep, "output")
+os.makedirs(target_dir, exist_ok=True)
+with open(os.path.join(target_dir, "entry.txt"), "w", encoding="utf-8") as handle:
+    handle.write(EXCUSE + "\n")
